@@ -25,14 +25,14 @@
 ## Built & Verified with JetBrains WebStorm
 
 - Configured with shared JetBrains project metadata in `.idea/` (`skyline-breach.iml`, `modules.xml`, `vcs.xml`, `runConfigurations/` for Node tests & dev server, and `inspectionProfiles/Project_Default.xml`).
-- Verified cleanly with both deterministic Node unit tests (`npm test` -> `6/6 PASS`) and JetBrains WebStorm `2026.3.0.1` headless static code inspections (`inspect.bat` — `0` errors/warnings in `src/`).
+- Verified cleanly with both deterministic Node unit tests (`npm test` -> `7/7 PASS`) and JetBrains WebStorm `2026.3.0.1` headless static code inspections (`inspect.bat` — `0` errors/warnings in `src/`).
 
 ## Run Locally & Test
 
 Requires **Node.js 22+**.
 
 ```bash
-# Run deterministic core + booth leaderboard test suite (6/6 PASS)
+# Run deterministic core + booth leaderboard test suite (7/7 PASS)
 npm test
 
 # Start local booth server on http://127.0.0.1:8080

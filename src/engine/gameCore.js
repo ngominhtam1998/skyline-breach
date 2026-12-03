@@ -95,10 +95,10 @@ export class SkylineGameCore {
     this.rng = options.rng || createRng(options.seed ?? Date.now());
     this.onEvent = options.onEvent || (() => {});
     this.boothMode = Boolean(options.boothMode ?? true);
-    this.resetToAttract();
+    this.resetToAttract({ silent: true });
   }
 
-  resetToAttract() {
+  resetToAttract({ silent = false } = {}) {
     this.state = "ATTRACT";
     this.countdownRemaining = 0;
     this.elapsed = 0;
@@ -106,7 +106,9 @@ export class SkylineGameCore {
     this.attractAiCooldown = 0.25;
     this._initRunFields();
     this._spawnInitialAttractTargets();
-    this.onEvent({ type: "state_change", state: "ATTRACT" });
+    if (!silent) {
+      this.onEvent({ type: "state_change", state: "ATTRACT" });
+    }
   }
 
   startRun() {

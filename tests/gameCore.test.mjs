@@ -195,3 +195,16 @@ test("6. BoothLeaderboard sanitizes 3-letter arcade tags, ranks descending, expo
   lb2.resetBooth(true);
   assert.equal(lb2.top(1)[0].tag, "C9Z");
 });
+
+test("7. Constructor does not synchronously fire onEvent (prevents caller TDZ ReferenceError)", () => {
+  const seen = [];
+  const g = new SkylineGameCore({
+    seed: 123,
+    onEvent: (evt) => {
+      seen.push(`${evt.type}:${g.state}`);
+    },
+  });
+  assert.equal(seen.length, 0);
+  g.resetToAttract();
+  assert.deepEqual(seen, ["state_change:ATTRACT"]);
+});

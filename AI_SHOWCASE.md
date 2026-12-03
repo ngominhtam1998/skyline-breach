@@ -41,7 +41,10 @@ We configured a strict shared inspection profile in `.idea/inspectionProfiles/Pr
 3. `JSUnresolvedReference` (`src/audio/synthAudio.js:15`): non-standard `window.webkitAudioContext` property lookup — replaced with bracket property fallback (`window["webkitAudioContext"]`) for strict DOM typing without dropping Safari compatibility.
 4. `GrazieInspection` (`index.html`, `gameCore.js`, `canvasRenderer.js`): compound noun grammar (`Score Card` -> `Scorecard`) — standardized across UI and code comments.
 
-Re-running WebStorm `inspect.bat` with a fresh VFS pass confirmed **zero** remaining `src/` JavaScript errors, unresolved references, redundant variables, or unused production symbols, while `npm test` continued passing `6/6` in `133ms`.
+Re-running WebStorm `inspect.bat` with a fresh VFS pass confirmed **zero** remaining `src/` JavaScript errors, unresolved references, redundant variables, or unused production symbols.
+
+### Stage 4 — Live Browser QA Catching a Constructor Re-Entrancy TDZ Bug
+Deploying to GitHub Pages and running automated live browser QA caught a real initialization bug invisible to unit tests that didn't bind `onEvent` directly to a `const` outer reference: `SkylineGameCore`'s constructor called `resetToAttract()`, which emitted `state_change` synchronously before `const game = new SkylineGameCore(...)` exited JavaScript's Temporal Dead Zone (`ReferenceError: Cannot access 'game' before initialization`). We fixed the root cause cleanly (`resetToAttract({ silent: true })` during construction) and locked it down permanently with regression Test `#7` (`npm test` -> `7/7 PASS`).
 
 ## 3. Measurable Impact of the Workflow
 
@@ -49,6 +52,6 @@ Re-running WebStorm `inspect.bat` with a fresh VFS pass confirmed **zero** remai
 |---|---|
 | Total runtime dependencies | `0` (instant `<100ms` load on venue Wi-Fi) |
 | External audio/image copyright risk | `0` (100% procedural Canvas 2D + Web Audio API) |
-| Deterministic automated tests (`npm test`) | `6/6 PASS` covering Attract, Countdown, all 3 phases, Smite clutch, Defuse interrupt, Booth idle reset, and Leaderboard persistence |
-| Real defects caught before deployment | Unicode tag normalization (`tâm!` -> `TAM`), dead `lastEventLabel` state field, 2 redundant Canvas alpha locals, and `webkitAudioContext` DOM typing warning (all verified via WebStorm `2026.3.0.1` `inspect.bat`) |
+| Deterministic automated tests (`npm test`) | `7/7 PASS` covering Attract, Countdown, all 3 phases, Smite clutch, Defuse interrupt, Booth idle reset, Leaderboard persistence, and constructor TDZ safety |
+| Real defects caught before final ship | Unicode tag normalization (`tâm!` -> `TAM`), dead `lastEventLabel` state field, 2 redundant Canvas alpha locals, `webkitAudioContext` DOM typing warning (WebStorm `2026.3.0.1` `inspect.bat`), and constructor re-entrancy TDZ crash (live browser QA) |
 | Shared JetBrains `.idea/` artifacts committed | Module config, VCS mapping, 2 npm run configurations, and custom inspection profile |
