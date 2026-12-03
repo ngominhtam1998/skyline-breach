@@ -77,6 +77,9 @@ function updateTouchActionButton() {
   } else if (game.state === "ATTRACT") {
     smiteTouchBtn.textContent = "▶ START 75s BOOTH RUN [SPACE]";
     smiteTouchBtn.className = "btn-tactical cyan";
+  } else if (game.state === "SUMMARY") {
+    smiteTouchBtn.textContent = "▶ PLAY AGAIN [SPACE]";
+    smiteTouchBtn.className = "btn-tactical cyan";
   } else {
     smiteTouchBtn.textContent = "PHASE 1: CLICK/TAP TARGETS OR [1][2][3]";
     smiteTouchBtn.className = "btn-tactical muted";
@@ -107,8 +110,11 @@ function openSummaryModal(summary) {
   `;
 
   summaryModal.hidden = false;
+  updateTouchActionButton();
   tagInput.value = "";
-  tagInput.focus();
+  window.setTimeout(() => {
+    if (!summaryModal.hidden) tagInput.focus();
+  }, 450);
 }
 
 saveScoreForm.addEventListener("submit", (e) => {

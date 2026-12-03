@@ -342,16 +342,16 @@ export class ArenaRenderer {
     ctx.stroke();
 
     ctx.fillStyle = COLORS.ink;
-    ctx.font = "900 30px 'Segoe UI', system-ui, sans-serif";
+    ctx.font = "900 32px 'Segoe UI', system-ui, sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText(`${Math.max(0, c.fuseLeft).toFixed(2)}s`, 0, 4);
+    ctx.fillText(`${Math.max(0, c.fuseLeft).toFixed(2)}s`, 0, 10);
 
     ctx.fillStyle = holdingDefuse ? COLORS.emerald : COLORS.cyan;
     ctx.font = "800 14px 'Segoe UI', system-ui, sans-serif";
     ctx.fillText(
       holdingDefuse ? `DEFUSING ${Math.round(c.defuseProgress * 100)}%` : "HOLD [SPACE] OR CORE",
       0,
-      28
+      c.radius + 40
     );
 
     ctx.fillStyle = COLORS.ink;
@@ -526,12 +526,12 @@ export class ArenaRenderer {
 
     // Pulsing CTA button
     const pulse = 0.85 + 0.15 * Math.sin(this.pulseClock * 5);
-    drawRoundRect(ctx, ARENA_WIDTH / 2 - 210, 464, 420, 62, 12);
+    drawRoundRect(ctx, ARENA_WIDTH / 2 - 280, 464, 560, 62, 12);
     ctx.fillStyle = `rgba(0, 174, 239, ${pulse})`;
     ctx.fill();
     ctx.fillStyle = "#050914";
-    ctx.font = "900 22px 'Segoe UI', system-ui, sans-serif";
-    ctx.fillText("CLICK ARENA OR PRESS [SPACE] TO PLAY", ARENA_WIDTH / 2, 503);
+    ctx.font = "900 21px 'Segoe UI', system-ui, sans-serif";
+    ctx.fillText("CLICK ARENA OR PRESS [SPACE] TO PLAY", ARENA_WIDTH / 2, 502);
 
     // Top 3 booth benchmark ribbon
     if (topLeaderboard.length > 0) {
