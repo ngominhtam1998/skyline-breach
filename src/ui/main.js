@@ -33,7 +33,8 @@ let lastSavedRankPos = null;
 let lastSavedTag = "C9F";
 let currentSummary = null;
 
-const game = new SkylineGameCore({
+let game = null;
+game = new SkylineGameCore({
   boothMode: true,
   onEvent: (evt) => {
     audio.handleEvent(evt);
@@ -66,7 +67,7 @@ function renderLeaderboard() {
 }
 
 function updateTouchActionButton() {
-  if (!smiteTouchBtn) return;
+  if (!smiteTouchBtn || !game) return;
   if (game.state === "PLAYING" && game.phaseIndex === 1) {
     smiteTouchBtn.textContent = "⚡ SMITE CORE [SPACE]";
     smiteTouchBtn.className = "btn-tactical gold";
