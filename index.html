@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SKYLINE BREACH — Cloud9 × JetBrains Live Event Booth Mini-Game</title>
+  <meta name="description" content="75-second 3-phase esports booth tactical reflex mini-game (Recon Sweep, Objective Smite, Final Defuse) built with JetBrains WebStorm for Cloud9 x JetBrains Sky's The Limit Hackathon 2026.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="pill-c9">CLOUD9 × JETBRAINS</span>
+      <h1>SKYLINE BREACH</h1>
+      <span class="subtitle">75s Event Booth Tactical Reflex Gauntlet</span>
+    </div>
+    <div class="kiosk-controls">
+      <button id="btn-mute" type="button" class="btn-ctrl">🔊 Audio: ON</button>
+      <button id="btn-booth-mode" type="button" class="btn-ctrl">🖥 Kiosk Auto-Reset: ON</button>
+      <button id="btn-fullscreen" type="button" class="btn-ctrl">⛶ Fullscreen Kiosk</button>
+      <button id="btn-quick-reset" type="button" class="btn-ctrl warn">↺ Reset Run [R]</button>
+    </div>
+  </header>
+
+  <main class="cabinet-layout">
+    <section class="arena-shell">
+      <div class="canvas-frame">
+        <canvas id="arena-canvas" width="1280" height="720" aria-label="Skyline Breach interactive esports arena"></canvas>
+
+        <!-- End-of-Run Broadcast Score Summary & Arcade Tag Entry -->
+        <div id="summary-modal" class="summary-modal" hidden>
+          <div class="summary-card">
+            <div class="summary-top">
+              <div>
+                <div class="summary-eyebrow">BOOTH RUN COMPLETE · 75.0s</div>
+                <div id="summary-rank" class="summary-rank"></div>
+              </div>
+              <button id="btn-play-again" type="button" class="btn-primary big">▶ PLAY AGAIN</button>
+            </div>
+
+            <div id="summary-stats" class="summary-stats"></div>
+
+            <form id="save-score-form" class="tag-form">
+              <label for="player-tag">3-Letter Arcade Tag:</label>
+              <input id="player-tag" type="text" maxlength="3" placeholder="C9F" autocomplete="off">
+              <button type="submit" class="btn-primary">Save to Booth Leaderboard</button>
+              <button id="btn-download-card" type="button" class="btn-secondary">⬇ Download Scorecard PNG</button>
+            </form>
+            <p id="save-status" class="save-status"></p>
+          </div>
+        </div>
+      </div>
+
+      <button id="btn-touch-action" type="button" class="btn-tactical cyan">▶ START 75s BOOTH RUN [SPACE]</button>
+    </section>
+
+    <aside class="booth-sidebar">
+      <div class="side-panel">
+        <h2>🏆 Booth Leaderboard</h2>
+        <ol id="leaderboard-list" class="lb-list"></ol>
+        <div class="staff-row">
+          <button id="btn-export-lb" type="button" class="btn-mini">Export JSON</button>
+          <button id="btn-reset-lb" type="button" class="btn-mini">Staff Reset</button>
+        </div>
+      </div>
+
+      <div class="side-panel">
+        <h2>⚡ 3-Phase Booth Guide</h2>
+        <ul class="guide-list">
+          <li><strong>Phase 1 (0–25s) Recon Sweep:</strong> Click/tap hostile drones fast for 6× Overdrive. <em>Never shoot cyan Ally Decoys!</em></li>
+          <li><strong>Phase 2 (25–50s) Objective Smite:</strong> Watch the Core HP drop — press <code>SPACE</code> or tap inside the <strong>GOLD ≤300 HP</strong> window!</li>
+          <li><strong>Phase 3 (50–75s) Final Defuse:</strong> Hold <code>SPACE</code> / Core to defuse while flicking incoming rushers!</li>
+        </ul>
+      </div>
+
+      <div class="side-panel">
+        <h2>🛠 Built with JetBrains</h2>
+        <p class="side-note">Developed &amp; inspected with <strong>JetBrains WebStorm</strong> (zero external assets, 100% deterministic core, 6/6 Node tests, MIT License).</p>
+        <div class="side-links">
+          <a href="https://github.com/ngominhtam1998/skyline-breach" target="_blank" rel="noopener">GitHub Repo ↗</a>
+          <a href="https://github.com/ngominhtam1998/skyline-breach/blob/main/AI_SHOWCASE.md" target="_blank" rel="noopener">AI Workflow Story ↗</a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="src/ui/main.js"></script>
+</body>
+</html>

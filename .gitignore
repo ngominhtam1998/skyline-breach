@@ -1,0 +1,4 @@
+.inspection-out/
+node_modules/
+*.log
+.DS_Store
